@@ -1,5 +1,7 @@
 # Sales & Customer Retention Data Mart (Airflow & PostgreSQL)
 
+<img width="1528" height="766" alt="image" src="https://github.com/user-attachments/assets/a25bb362-70d4-4b68-8cc8-f874a615a4cc" />
+
 Инкрементальный ETL-пайплайн на **Apache Airflow** и **PostgreSQL** для ежедневной загрузки данных о продажах и возвратах из асинхронного REST API + S3, обновления таблиц схемы «звезда» и расчёта витрины удержания клиентов (**Customer Retention**).
 
 ## Бизнес-задача
@@ -55,5 +57,3 @@ flowchart LR
    * **Connections:** `http_conn_id` (URL API и `api_key` в Extra), `postgresql_de` (DWH PostgreSQL)
    * **Variables:** `REPORT_API_NICKNAME`, `REPORT_API_COHORT`, `REPORT_S3_BASE_URL`
 4. Активируйте DAG `sales_retention_mart`.
-
-![Lint Python](https://github.com/Swaew1/airflow-sales-retention-mart/actions/workflows/lint.yml/badge.svg)
