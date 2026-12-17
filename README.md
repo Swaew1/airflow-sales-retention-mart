@@ -55,3 +55,5 @@ flowchart LR
    * **Connections:** `http_conn_id` (URL API и `api_key` в Extra), `postgresql_de` (DWH PostgreSQL)
    * **Variables:** `REPORT_API_NICKNAME`, `REPORT_API_COHORT`, `REPORT_S3_BASE_URL`
 4. Активируйте DAG `sales_retention_mart`.
+
+![Lint Python](https://github.com/Swaew1/airflow-sales-retention-mart/actions/workflows/lint.yml/badge.svg)
