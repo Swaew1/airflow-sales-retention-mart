@@ -1,7 +1,6 @@
-import json
 import os
 import time
-from datetime import datetime, timedelta
+from datetime import datetime, timedelta, timezone
 
 import pandas as pd
 import requests
@@ -117,8 +116,8 @@ with DAG(
     description="Incremental ETL pipeline for sales and weekly customer retention data marts",
     schedule_interval="@daily",
     catchup=True,
-    start_date=datetime.today() - timedelta(days=7),
-    end_date=datetime.today() - timedelta(days=1),
+    start_date=datetime.now(tz=timezone.utc) - timedelta(days=7),
+    end_date=datetime.now(tz=timezone.utc) - timedelta(days=1),
     tags=["dwh", "sales", "retention", "postgresql"],
 ) as dag:
     generate_report_task = PythonOperator(
